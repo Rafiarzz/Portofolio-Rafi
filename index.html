@@ -1,317 +1,630 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio Rafi Arzaki &mdash; Fresh Graduate D3 Teknik Telekomunikasi POLBAN, fokus pada Telecommunication, IoT, Embedded Systems, Networking, dan Automation.">
-  <meta name="theme-color" content="#07111f">
-  <title>Rafi Arzaki &mdash; Telecommunication Engineer</title>
+  <title>Rafi Arzaki | Telecommunication & IoT Engineer</title>
+  <meta name="description" content="Portofolio Rafi Arzaki, fresh graduate D3 Teknik Telekomunikasi POLBAN (IPK 3.48). Fokus pada telekomunikasi, IoT, embedded system, networking, dan automation.">
+  <meta name="author" content="Rafi Arzaki">
+  <meta name="theme-color" content="#041220">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rafi Arzaki | Telecommunication & IoT Engineer">
+  <meta property="og:description" content="Dari rangkaian ke sistem yang bekerja: telekomunikasi, IoT, embedded system, dan networking.">
+  <meta property="og:image" content="assets/img/portrait.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23041220'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%2322D67A'%3ERA%3C/text%3E%3C/svg%3E">
+
+  <!-- Terapkan tema sebelum halaman dirender agar tidak berkedip -->
+  <script>
+    (function () {
+      var t = "dark";
+      try {
+        t = localStorage.getItem("ra-theme") ||
+            (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      } catch (e) {}
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rafi Arzaki",
+    "jobTitle": "Telecommunication & IoT Engineer",
+    "alumniOf": "Politeknik Negeri Bandung",
+    "email": "mailto:rafiarzaki25@gmail.com",
+    "sameAs": ["https://github.com/rafiarzz", "https://www.linkedin.com/in/rafi-arzaki/"]
+  }
+  </script>
 </head>
 <body>
-  <div class="noise"></div>
-  <header class="nav">
-    <a class="brand" href="#home">
-      <img src="assets/foto%20wisuda.jpeg" alt="Foto profil Rafi Arzaki">
-      <span class="brand-text">RA<span>.</span></span>
+  <canvas id="ascii-bg" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- ============ NAVIGASI ============ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#home" aria-label="Rafi Arzaki, kembali ke atas">
+      <img src="assets/img/avatar.webp" alt="" width="40" height="40">
+      <span class="brand-name">Rafi Arzaki</span>
     </a>
-    <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#contact">Contact</a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
+      <a href="#about">Tentang</a>
+      <a href="#experience">Pengalaman</a>
+      <a href="#projects">Project</a>
+      <a href="#skills">Keahlian</a>
+      <a href="#certifications">Sertifikasi</a>
+      <a href="#contact">Kontak</a>
     </nav>
-    <a class="nav-cta" href="#contact">Let's talk &nearr;</a>
+
+    <div class="nav-tools">
+      <div class="music-dock" id="music-dock" role="group" aria-label="Musik latar">
+        <button class="dock-play" id="music-toggle" type="button" aria-pressed="false" aria-label="Putar musik latar" title="Musik latar">
+          <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="dock-caret" id="music-more" type="button" aria-expanded="false" aria-controls="music-panel" aria-label="Pengaturan musik">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="music-panel" id="music-panel" hidden>
+          <p class="panel-title">Musik latar</p>
+          <p class="panel-sub" id="music-status">Ambient · dijeda</p>
+          <label class="panel-vol"><span>Volume</span><input type="range" id="music-volume" min="0" max="100" value="60" aria-label="Volume musik"></label>
+          <p class="panel-note">Instrumental ambient, dibuat langsung di browser.</p>
+        </div>
+      </div>
+      <button class="icon-btn ascii-btn is-active" id="ascii-toggle" type="button" aria-pressed="true" aria-label="Matikan background ASCII" title="Background satelit ASCII">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9.5" y="9.5" width="5" height="5" rx="1" transform="rotate(45 12 12)"/><path d="M3 8l4 4-3 3-2-2zM21 16l-4-4 3-3 2 2z"/><path d="M12 3v2M12 19v2"/></svg>
+      </button>
+      <button class="icon-btn theme-btn" id="theme-toggle" type="button" aria-label="Ganti ke mode terang" title="Ganti tema">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn--small" href="#contact">Hubungi saya</a>
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="m-top" d="M4 8h16"/><path class="m-bot" d="M4 16h16"/></svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <main id="home">
-    <section class="hero section">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="pulse"></span> AVAILABLE FOR OPPORTUNITIES</div>
-        <h1>Building the bridge between <em>signals</em> and ideas.</h1>
-        <p class="hero-text">Saya <strong>Rafi Arzaki</strong>, fresh graduate D3 Teknik Telekomunikasi POLBAN yang tertarik pada Telecommunication Engineering, IoT, embedded systems, networking, dan automation.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#projects">Explore my work <span>&nearr;</span></a>
-          <a class="btn ghost" href="assets/CV-Rafi-Arzaki.pdf" download>Download CV <span>&darr;</span></a>
-        </div>
-        <div class="hero-meta">
-          <span>Bandung, Indonesia</span>
-          <span>POLBAN &middot; D3 Teknik Telekomunikasi</span>
-        </div>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" tabindex="-1">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="bg-grid" data-parallax="0.12"></div>
+        <div class="bg-glow bg-glow--a" data-parallax="0.3"></div>
+        <div class="bg-glow bg-glow--b" data-parallax="-0.14"></div>
       </div>
-      <div class="hero-visual reveal">
-        <div class="orb">
-          <div class="orb-grid"></div>
-          <div class="orbit orbit-a"></div>
-          <div class="orbit orbit-b"></div>
-          <div class="signal s1">RF</div>
-          <div class="signal s2">IoT</div>
-          <div class="signal s3">NET</div>
-          <div class="orb-core"><span>RA</span></div>
-        </div>
-        <div class="floating-card card-one"><small>FOCUS</small><b>Telecom &times; IoT</b></div>
-        <div class="floating-card card-two"><small>STACK</small><b>ESP32 &middot; MQTT &middot; Python</b></div>
-      </div>
-    </section>
 
-    <section class="ticker">
-      <div>TELECOMMUNICATION</div><span>&#10022;</span><div>IoT ENGINEERING</div><span>&#10022;</span><div>NETWORKING</div><span>&#10022;</span><div>EMBEDDED SYSTEM</div><span>&#10022;</span><div>AUTOMATION</div><span>&#10022;</span>
-    </section>
-
-    <section id="about" class="section split">
-      <div class="section-label reveal">01 / ABOUT</div>
-      <div class="content reveal">
-        <h2>Engineer by education.<br><span>Builder by curiosity.</span></h2>
-        <p class="lead">Bagi saya, telekomunikasi bukan hanya tentang mengirim sinyal &mdash; tetapi tentang membuat perangkat, manusia, dan data dapat saling terhubung.</p>
-        <p>Selama menempuh D3 Teknik Telekomunikasi di Politeknik Negeri Bandung, saya mengeksplorasi jaringan, RF, embedded system, IoT, MQTT, automation, serta pengolahan data. Saya terbiasa menggabungkan hardware dan software untuk membuat sistem yang dapat diuji, dimonitor, dan dikembangkan.</p>
-        <div class="stats">
-          <div><strong>01</strong><span>TAJOR<br>CAPSTONE</span></div>
-          <div><strong>&infin;</strong><span>CURIOSITY<br>TO BUILD</span></div>
-          <div><strong>04+</strong><span>TECH<br>DOMAINS</span></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy" data-parallax="0.07">
+          <p class="status"><span class="pulse" aria-hidden="true"></span>Current Position: IT Support at PT.SBS Semarang Branch</p>
+          <h1 class="hero-title">
+            <span class="hl"><span>Building the bridge</span></span>
+            <span class="hl"><span>between signals</span></span>
+            <span class="hl"><span>and ideas.</span></span>
+          </h1>
+          <p class="hero-text">Saya <strong>Rafi Arzaki</strong>, fresh graduate D3 Teknik Telekomunikasi POLBAN yang tertarik pada telecommunication engineering, IoT, embedded system, networking, dan automation.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#projects">Lihat project
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="assets/CV-Rafi-Arzaki.pdf" download>Unduh CV
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+            </a>
+          </div>
+          <ul class="hero-meta">
+            <li>Bandung, Indonesia</li>
+            <li>D3 Teknik Telekomunikasi, POLBAN</li>
+            <li>Lulus 2026 · IPK 3.48</li>
+          </ul>
         </div>
-      </div>
-    </section>
 
-    <section id="experience" class="section dark-section">
-      <div class="section-label reveal">02 / EXPERIENCE</div>
-      <div class="content">
-        <div class="section-heading reveal">
-          <p class="eyebrow">EXPERIENCE &amp; LEADERSHIP</p>
-          <h2>Where I learned<br><span>to make things happen.</span></h2>
-        </div>
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <div class="time">Mar &mdash; Dec 2024</div>
-            <div class="dot"></div>
-            <div class="timeline-body">
-              <h3>Staf Muda Departemen KOMINFO &mdash; BEM KEMA POLBAN</h3>
-              <p class="muted">Bandan Eksekutif Mahasiswa &middot; Politeknik Negeri Bandung</p>
-              <p>Berperan dalam koordinasi program kerja seperti KKN TEMATIK 2024, Pekan Olahraga Mahasiswa 2024, dan event terkait publikasi dan pengelolaan media sosial khusus yaitu POLBAN NEWS, membangun koneksi dan mengatur sosial media BEM dan juga Pers mahasiswa POLBAN.</p>
-              <div class="tags"><span>Graphic & Design</span><span>Coordination</span><span>Communication</span><span>Organization</span></div>
+        <div class="hero-visual" id="hero-visual">
+          <canvas id="pattern" aria-hidden="true"></canvas>
+          <div class="layer layer--portrait" data-depth="10">
+            <div class="portrait">
+              <img src="assets/img/portrait.webp" alt="Foto profil Rafi Arzaki mengenakan jas almamater POLBAN" width="900" height="1350" fetchpriority="high">
             </div>
-          </article>
-          <article class="timeline-item reveal">
-            <div class="time">2024 &mdash; 2025</div>
-            <div class="dot"></div>
-            <div class="timeline-body">
-              <h3>Sekretaris Jenderal &mdash; HIMATEL POLBAN</h3>
-              <p class="muted">Himpunan Mahasiswa Teknik Telekomunikasi &middot; Politeknik Negeri Bandung</p>
-              <p>Selama menjabat sebagai Sekretaris Jenderal, saya menyusun jadwal pelaksanaan untuk 80 program dan berhasil menyelesaikan 55 di antaranya dalam kurun waktu 10 bulan (Juni 2025–Maret 2026). Saya memimpin 255 anggota yang tersebar di 8 departemen dan 1 biro, serta menjaga hubungan yang harmonis di antara mereka.</p>
-              <div class="tags"><span>Leadership</span><span>Coordination</span><span>Communication</span><span>Organization</span></div>
-            </div>
-          </article>
-          <article class="timeline-item reveal">
-            <div class="time">2024 &mdash; 2026</div>
-            <div class="dot"></div>
-            <div class="timeline-body">
-              <h3>Telecommunication &amp; IoT Project Work</h3>
-              <p class="muted">Academic / Independent Engineering Projects</p>
-              <p>Mengerjakan berbagai eksperimen dan project berbasis ESP32/Arduino, MQTT, Node-RED, networking, automation, dan pengukuran RF. Fokus utama adalah integrasi hardware&ndash;software dan observability sistem.</p>
-              <div class="tags"><span>ESP32</span><span>MQTT</span><span>Node-RED</span><span>RF</span></div>
-            </div>
-          </article>
-          <article class="timeline-item reveal">
-            <div class="time">2026</div>
-            <div class="dot"></div>
-            <div class="timeline-body">
-              <h3>Fresh Graduate &mdash; D3 Teknik Telekomunikasi</h3>
-              <p class="muted">Politeknik Negeri Bandung</p>
-              <p>Lulus dengan nilai IPK : <b>3.48/4.00</b>. Pengalaman akademik dan project yang menghubungkan konsep telekomunikasi dengan implementasi sistem nyata.</p>
-              <div class="tags"><span>Telecommunication</span><span>IoT</span><span>Engineering</span></div>
-            </div>
-          </article>
+          </div>
+          <div class="float-card float-card--focus" data-depth="26" data-parallax="-0.05">
+            <small>Fokus</small><b>Telecom × IoT</b>
+          </div>
+          <div class="float-card float-card--stack" data-depth="34" data-parallax="-0.1">
+            <small>Stack</small><b>ESP32 · MQTT · Python</b>
+          </div>
+          <div class="float-card float-card--az" data-depth="18" data-parallax="-0.03" aria-hidden="true">
+            <small>Azimuth</small><b id="az-readout">000°</b>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="section">
-      <div class="section-label reveal">03 / SELECTED WORK</div>
-      <div class="content">
-        <div class="section-heading reveal">
-          <p class="eyebrow">PROJECTS</p>
-          <h2>From schematic<br><span>to working system.</span></h2>
-        </div>
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Telecommunication</span><i>✦</i><span>IoT Engineering</span><i>✦</i><span>Networking</span><i>✦</i><span>Embedded System</span><i>✦</i><span>Automation</span><i>✦</i>
+        <span>Telecommunication</span><i>✦</i><span>IoT Engineering</span><i>✦</i><span>Networking</span><i>✦</i><span>Embedded System</span><i>✦</i><span>Automation</span><i>✦</i>
+      </div>
+    </div>
 
-        <article class="project-feature reveal">
-          <div class="project-number">01</div>
-          <div class="project-info">
-            <div class="project-kicker">FINAL PROJECT &middot; TELECOMMUNICATION</div>
-            <h3>Sistem Pengarahan Otomatis untuk Antena Yagi</h3>
-            <p>Sistem otomatis untuk mengarahkan dan mengukur pola radiasi antena Yagi menggunakan motor stepper NEMA 23, ESP32, TB6600, HackRF One, ML521B receiver, MQTT, dan Node-RED.</p>
-            <div class="project-flow">
-              <span>ESP32</span><b>&rarr;</b><span>NEMA 23</span><b>&rarr;</b><span>YAGI</span><b>&rarr;</b><span>RF RX</span><b>&rarr;</b><span>Node-RED</span>
-            </div>
-            <ul>
-              <li>Rotasi otomatis 360&deg; dengan pengaturan titik pengukuran.</li>
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="bg-rings" aria-hidden="true" data-parallax="0.18"></div>
+      <div class="wrap section-grid">
+        <div class="rail"><span class="rail-label">Tentang</span></div>
+        <div class="section-body">
+          <h2 class="h2 reveal">Engineer by education.<br>Builder by curiosity.</h2>
+          <p class="lead reveal">Bagi saya, telekomunikasi bukan hanya tentang mengirim sinyal, tetapi tentang membuat perangkat, manusia, dan data dapat saling terhubung.</p>
+          <p class="body-copy reveal">Selama menempuh D3 Teknik Telekomunikasi di Politeknik Negeri Bandung, saya mengeksplorasi jaringan, RF, embedded system, IoT, MQTT, automation, serta pengolahan data. Saya terbiasa menggabungkan hardware dan software untuk membuat sistem yang dapat diuji, dimonitor, dan dikembangkan.</p>
+
+          <dl class="stats reveal">
+            <div class="stat"><dt>IPK akhir dari skala 4.00</dt><dd><span data-count="3.48" data-decimals="2">3.48</span></dd></div>
+            <div class="stat"><dt>anggota dipimpin di 8 departemen dan 1 biro</dt><dd><span data-count="255">255</span></dd></div>
+            <div class="stat"><dt>program kerja terselesaikan dalam 10 bulan</dt><dd><span data-count="55">55</span><small>/80</small></dd></div>
+            <div class="stat"><dt>modul CCNA Cisco Networking Academy</dt><dd><span data-count="3">3</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section--alt" id="experience">
+      <div class="wrap section-grid">
+        <div class="rail"><span class="rail-label">Pengalaman</span></div>
+        <div class="section-body">
+          <h2 class="h2 reveal">Where I learned<br>to make things happen.</h2>
+
+          <div class="timeline" id="timeline">
+            <article class="timeline-item reveal">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="time">Mar – Des 2024</p>
+              <div class="timeline-body">
+                <h3>Staf Muda Departemen KOMINFO, BEM KEMA POLBAN</h3>
+                <p class="org">Badan Eksekutif Mahasiswa · Politeknik Negeri Bandung</p>
+                <p>Berperan dalam koordinasi program kerja seperti KKN Tematik 2024, Pekan Olahraga Mahasiswa 2024, dan event terkait publikasi serta pengelolaan media sosial, termasuk POLBAN News. Membangun koneksi dan mengatur media sosial BEM serta Pers Mahasiswa POLBAN.</p>
+                <div class="tags"><span>Graphic &amp; Design</span><span>Coordination</span><span>Communication</span><span>Organization</span></div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="time">Jun 2025 – Mar 2026</p>
+              <div class="timeline-body">
+                <h3>Sekretaris Jenderal, HIMATEL POLBAN</h3>
+                <p class="org">Himpunan Mahasiswa Teknik Telekomunikasi · Politeknik Negeri Bandung</p>
+                <p>Menyusun jadwal pelaksanaan untuk 80 program dan menyelesaikan 55 di antaranya dalam 10 bulan (Juni 2025 – Maret 2026). Memimpin 255 anggota yang tersebar di 8 departemen dan 1 biro, serta menjaga hubungan yang harmonis di antara mereka.</p>
+                <div class="tags"><span>Leadership</span><span>Coordination</span><span>Communication</span><span>Organization</span></div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="time">2024 – 2026</p>
+              <div class="timeline-body">
+                <h3>Telecommunication &amp; IoT Project Work</h3>
+                <p class="org">Academic / Independent Engineering Projects</p>
+                <p>Mengerjakan berbagai eksperimen dan project berbasis ESP32/Arduino, MQTT, Node-RED, networking, automation, dan pengukuran RF. Fokus utama adalah integrasi hardware dan software serta observability sistem.</p>
+                <div class="tags"><span>ESP32</span><span>MQTT</span><span>Node-RED</span><span>RF</span></div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="time">2026</p>
+              <div class="timeline-body">
+                <h3>Fresh Graduate, D3 Teknik Telekomunikasi</h3>
+                <p class="org">Politeknik Negeri Bandung</p>
+                <p>Lulus dengan IPK <b>3.48/4.00</b>. Pengalaman akademik dan project yang menghubungkan konsep telekomunikasi dengan implementasi sistem nyata.</p>
+                <div class="tags"><span>Telecommunication</span><span>IoT</span><span>Engineering</span></div>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <span class="dot" aria-hidden="true"></span>
+              <p class="time">2026</p>
+              <div class="timeline-body">
+                <h3>IT Support</h3>
+                <p class="org">PT. SBS Semarang Branch</p>
+                <p>Mengatur sistem Networking dan pemeliharaan perangkat keras dan lunak. Menjadi bagian dari tim teknis yang bertanggung jawab atas operasional dan pemeliharaan sistem informasi.</p>
+                <div class="tags"><span>IT Support</span><span>Technical Support</span><span>System Maintenance</span><span>Networking</span><span>Server</span><span>CCTV</span><span>Database</span><span>IoT</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="wrap section-grid">
+        <div class="rail"><span class="rail-label">Project</span></div>
+        <div class="section-body">
+          <h2 class="h2 reveal">From schematic<br>to working system.</h2>
+          <p class="body-copy reveal">Setiap project dilengkapi dokumentasi: foto kegiatan, diagram sistem, dan sertifikat pendukung. Pilih salah satu untuk membuka studi kasus lengkapnya.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <!-- Project unggulan -->
+        <article class="feature reveal" id="project-yagi">
+          <div class="feature-info">
+            <p class="kicker">Tugas Akhir · Telekomunikasi</p>
+            <h3 class="h3">Sistem Pengarahan Otomatis untuk Antena Yagi</h3>
+            <p>Sistem otomatis untuk mengarahkan dan mengukur pola radiasi antena Yagi menggunakan motor stepper NEMA 23, ESP32, TB6600, HackRF One, receiver ML521B, MQTT, dan Node-RED.</p>
+
+            <ol class="flow" aria-label="Alur sistem">
+              <li style="--k:0">ESP32</li><li class="flow-arrow" aria-hidden="true">→</li>
+              <li style="--k:1">NEMA 23</li><li class="flow-arrow" aria-hidden="true">→</li>
+              <li style="--k:2">Yagi</li><li class="flow-arrow" aria-hidden="true">→</li>
+              <li style="--k:3">RF RX</li><li class="flow-arrow" aria-hidden="true">→</li>
+              <li style="--k:4">Node-RED</li>
+            </ol>
+
+            <ul class="points">
+              <li>Rotasi otomatis 360° dengan pengaturan titik pengukuran.</li>
               <li>Integrasi MQTT untuk komunikasi perangkat dan monitoring.</li>
-              <li>Node-RED sebagai orchestrator proses dan pencatatan data.</li>
+              <li>Node-RED sebagai orkestrator proses dan pencatatan data.</li>
               <li>Eksperimen RF menggunakan transmitter 134 MHz dan receiver.</li>
             </ul>
             <div class="tags"><span>ESP32</span><span>NEMA 23</span><span>TB6600</span><span>MQTT</span><span>Node-RED</span><span>RF</span></div>
+            <button class="btn btn--primary feature-cta" type="button" data-open-project="yagi">Buka studi kasus dan dokumentasi</button>
           </div>
-          <div class="project-visual">
-            <div class="antenna-art"><div class="mast"></div><div class="boom"></div><i></i><i></i><i></i><i></i><i></i></div>
-            <span class="visual-caption">AUTOMATED ANTENNA SYSTEM</span>
+
+          <div class="feature-media">
+            <button class="doc-hero" type="button" data-open-project="yagi" data-doc="0" aria-label="Buka dokumentasi: foto sidang Tugas Akhir">
+              <span class="doc-hero-frame">
+                <img src="assets/img/sidang.webp" alt="Rafi Arzaki bersama dosen penguji di depan layar presentasi sidang Tugas Akhir" width="828" height="466" loading="lazy" data-parallax="-0.07">
+              </span>
+              <span class="doc-badge">Dokumentasi · Sidang Tugas Akhir</span>
+              <span class="doc-expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </span>
+            </button>
+            <div class="doc-strip" data-strip="yagi"></div>
+            <p class="doc-note"><span data-doc-count="yagi"></span> dokumentasi: foto, diagram arsitektur sistem, dan alur pengukuran.</p>
           </div>
         </article>
 
+        <!-- Project pendukung -->
         <div class="project-grid">
-          <article class="project-card reveal">
-            <span class="card-index">02</span>
-            <div class="mini-icon">&#9673;</div>
+          <article class="card project-card reveal" id="project-iot">
+            <svg class="card-icon" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="3.2"/><circle cx="6" cy="8" r="2.2"/><circle cx="26" cy="8" r="2.2"/><circle cx="6" cy="24" r="2.2"/><circle cx="26" cy="24" r="2.2"/><path d="M8 9.4l5.4 4.4M24 9.4l-5.4 4.4M8 22.6l5.4-4.4M24 22.6l-5.4-4.4"/></svg>
             <h3>IoT Monitoring &amp; MQTT</h3>
             <p>Eksperimen IoT dengan ESP32, sensor, MQTT broker, Node-RED, dan dashboard untuk monitoring data secara realtime.</p>
             <div class="tags"><span>ESP32</span><span>MQTT</span><span>Node-RED</span></div>
+            <div class="card-foot">
+              <div class="doc-strip" data-strip="iot"></div>
+              <button class="link-btn" type="button" data-open-project="iot">Lihat dokumentasi <span class="count" data-doc-count="iot"></span></button>
+            </div>
           </article>
-          <article class="project-card reveal">
-            <span class="card-index">03</span>
-            <div class="mini-icon">&#8961;</div>
+
+          <article class="card project-card reveal" id="project-network">
+            <svg class="card-icon" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="4" width="8" height="6" rx="1.4"/><rect x="3" y="22" width="8" height="6" rx="1.4"/><rect x="21" y="22" width="8" height="6" rx="1.4"/><path d="M16 10v6M7 22v-6h18v6"/></svg>
             <h3>Networking Lab</h3>
             <p>Perancangan dan simulasi jaringan menggunakan Cisco Packet Tracer dengan pemahaman routing, addressing, dan network troubleshooting.</p>
             <div class="tags"><span>Cisco</span><span>Networking</span><span>Packet Tracer</span></div>
+            <div class="card-foot">
+              <div class="doc-strip" data-strip="network"></div>
+              <button class="link-btn" type="button" data-open-project="network">Lihat dokumentasi <span class="count" data-doc-count="network"></span></button>
+            </div>
           </article>
-          <article class="project-card reveal">
-            <span class="card-index">04</span>
-            <div class="mini-icon">&#8984;</div>
+
+          <article class="card project-card reveal" id="project-data">
+            <svg class="card-icon" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 27h24M7 22V15M13 22V9M19 22v-8M25 22V5"/></svg>
             <h3>Data &amp; Automation</h3>
             <p>Pengolahan data dan automation workflow menggunakan Python, Pandas, scikit-learn, Google Colab, dan Looker Studio.</p>
             <div class="tags"><span>Python</span><span>Pandas</span><span>ML</span></div>
+            <div class="card-foot">
+              <div class="doc-strip" data-strip="data"></div>
+              <button class="link-btn" type="button" data-open-project="data">Lihat dokumentasi <span class="count" data-doc-count="data"></span></button>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="section dark-section">
-      <div class="section-label reveal">04 / SKILLS</div>
-        <div class="section-heading reveal">
-          <div class="content">
-            <p class="eyebrow">TECHNICAL TOOLBOX</p>
-            <h2>Tools I use to turn<br><span>ideas into systems.</span></h2>
+    <!-- ============ SKILLS ============ -->
+    <section class="section section--alt" id="skills">
+      <div class="wrap section-grid">
+        <div class="rail"><span class="rail-label">Keahlian</span></div>
+        <div class="section-body">
+          <h2 class="h2 reveal">Tools I use to turn<br>ideas into systems.</h2>
+          <p class="body-copy reveal">Setiap keahlian dihubungkan ke bukti yang bisa dibuka (project, foto, atau sertifikat), bukan angka penilaian diri.</p>
+
+          <div class="skill-layout">
+            <div class="skill-list">
+              <div class="skill reveal" data-evidence="yagi">
+                <div class="skill-head"><h3>Telecommunication</h3><span class="skill-proof"></span></div>
+                <p>RF fundamentals · Antenna · Signal measurement · Radio communication</p>
+                <div class="evidence"><span class="evidence-label">Bukti</span>
+                  <button class="ev" type="button" data-open-project="yagi">Tugas Akhir: pengukuran antena Yagi</button>
+                </div>
+              </div>
+              <div class="skill reveal" data-evidence="yagi,iot">
+                <div class="skill-head"><h3>IoT &amp; Embedded</h3><span class="skill-proof"></span></div>
+                <p>ESP32 · ESP8266 · Arduino · Sensors · Actuators · Motor control</p>
+                <div class="evidence"><span class="evidence-label">Bukti</span>
+                  <button class="ev" type="button" data-open-project="yagi">Pengarah Yagi (ESP32 + NEMA 23)</button>
+                  <button class="ev" type="button" data-open-project="iot">IoT Monitoring &amp; MQTT</button>
+                </div>
+              </div>
+              <div class="skill reveal" data-evidence="network">
+                <div class="skill-head"><h3>Networking</h3><span class="skill-proof"></span></div>
+                <p>TCP/IP · Network fundamentals · Cisco Packet Tracer · Troubleshooting</p>
+                <div class="evidence"><span class="evidence-label">Bukti</span>
+                  <button class="ev" type="button" data-open-project="network">3 modul CCNA (2024–2026)</button>
+                </div>
+              </div>
+              <div class="skill reveal" data-evidence="data">
+                <div class="skill-head"><h3>Software &amp; Data</h3><span class="skill-proof"></span></div>
+                <p>Python · C/C++ · HTML/CSS/JS · Pandas · scikit-learn · Git</p>
+                <div class="evidence"><span class="evidence-label">Bukti</span>
+                  <button class="ev" type="button" data-open-project="data">Kaggle: Python, Intro ML, ML Explainability</button>
+                </div>
+              </div>
+              <div class="skill reveal" data-evidence="yagi,iot,data">
+                <div class="skill-head"><h3>Automation &amp; Visualization</h3><span class="skill-proof"></span></div>
+                <p>Node-RED · MQTT · Mosquitto · ThingsBoard-style workflows · Looker Studio</p>
+                <div class="evidence"><span class="evidence-label">Bukti</span>
+                  <button class="ev" type="button" data-open-project="yagi">Node-RED di Tugas Akhir</button>
+                  <button class="ev" type="button" data-open-project="iot">Dashboard IoT</button>
+                  <button class="ev" type="button" data-open-project="data">Looker Studio</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="tool-cloud reveal" aria-label="Daftar tools">
+              <span>ESP32</span><span>Arduino IDE</span><span>Python</span><span>MQTT</span><span>Node-RED</span><span>GitHub</span><span>C</span><span>VS Code</span><span>Proteus</span><span>CST Studio</span><span>Packet Tracer</span><span>Google Colab</span><span>Miniconda</span><span>Looker Studio</span><span>ThingSpeak</span><span>Adafruit IO</span><span>Mosquitto</span><span>HackRF One</span>
+            </aside>
           </div>
-        <div class="skill-layout">
-          <div class="skill-list reveal">
-            <div class="skill-row"><span>01</span><div><h3>Telecommunication</h3><p>RF fundamentals &middot; Antenna &middot; Signal measurement &middot; Radio communication</p></div><b>80%</b></div>
-            <div class="skill-row"><span>02</span><div><h3>IoT &amp; Embedded</h3><p>ESP32 &middot; ESP8266 &middot; Arduino &middot; Sensors &middot; Actuators &middot; Motor control</p></div><b>85%</b></div>
-            <div class="skill-row"><span>03</span><div><h3>Networking</h3><p>TCP/IP &middot; Network fundamentals &middot; Cisco Packet Tracer &middot; Troubleshooting</p></div><b>78%</b></div>
-            <div class="skill-row"><span>04</span><div><h3>Software &amp; Data</h3><p>Python &middot; C/C++ &middot; HTML/CSS/JS &middot; Pandas &middot; scikit-learn &middot; Git</p></div><b>82%</b></div>
-            <div class="skill-row"><span>05</span><div><h3>Automation &amp; Visualization</h3><p>Node-RED &middot; MQTT &middot; Mosquitto &middot; ThingsBoard-style workflows &middot; Looker Studio</p></div><b>84%</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section class="section" id="certifications">
+      <div class="wrap section-grid">
+        <div class="rail"><span class="rail-label">Sertifikasi</span></div>
+        <div class="section-body">
+          <h2 class="h2 reveal">Proof of learning,<br>not just a list of tools.</h2>
+
+          <div class="filters reveal" role="group" aria-label="Filter kredensial">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
+            <button class="chip" type="button" data-filter="sertifikasi" aria-pressed="false">Sertifikasi</button>
+            <button class="chip" type="button" data-filter="organisasi" aria-pressed="false">Organisasi</button>
+            <button class="chip" type="button" data-filter="pendidikan" aria-pressed="false">Pendidikan</button>
           </div>
-          <aside class="tool-cloud reveal">
-            <span>ESP32</span><span>Arduino IDE</span><span>Python</span><span>MQTT</span><span>Node-RED</span><span>GitHub</span><span>C</span><span>VS Code</span><span>Proteus</span><span>CST Studio</span><span>Packet Tracer</span><span>Google Colab</span><span>Miniconda</span><span>Looker Studio</span><span>ThingSpeak</span><span>Adafruit IO</span><span>Mosquitto</span><span>HackRF One</span>
-          </aside>
+
+          <ul class="cert-grid" id="cert-grid">
+            <li class="cert reveal" data-cat="pendidikan" data-title="Sidang Tugas Akhir" data-issuer="D3 Teknik Telekomunikasi · Politeknik Negeri Bandung" data-meta="Pendidikan · 2023 – 2026">
+              <button class="cert-btn" type="button">
+                <span class="cert-thumb"><img src="assets/img/sidang.webp" data-full="assets/img/sidang.webp" alt="Sidang Tugas Akhir D3 Teknik Telekomunikasi" width="828" height="466" loading="lazy"></span>
+                <span class="cert-meta"><span class="cert-type">Pendidikan · 2023 – 2026</span><span class="cert-title">Sidang Tugas Akhir</span><span class="cert-issuer">D3 Teknik Telekomunikasi · Politeknik Negeri Bandung</span></span>
+              </button>
+            </li>
+            <li class="cert reveal" data-cat="organisasi" data-title="Staf Muda Departemen Komunikasi dan Informasi" data-issuer="BEM KEMA POLBAN · Kabinet Poros Aksi 2024" data-meta="Organisasi · 2024">
+              <button class="cert-btn" type="button">
+                <span class="cert-thumb"><img src="assets/img/cert-bem-thumb.webp" data-full="assets/img/cert-bem.webp" alt="Sertifikat kepengurusan BEM KEMA POLBAN" width="720" height="509" loading="lazy"></span>
+                <span class="cert-meta"><span class="cert-type">Organisasi · 2024</span><span class="cert-title">Staf Muda Departemen Komunikasi dan Informasi</span><span class="cert-issuer">BEM KEMA POLBAN · Kabinet Poros Aksi 2024</span></span>
+              </button>
+            </li>
+            <li class="cert reveal" data-cat="organisasi" data-title="Sekretaris Jenderal" data-issuer="HIMATEL POLBAN · Sertifikat Kepengurusan" data-meta="Organisasi · 2026">
+              <button class="cert-btn" type="button">
+                <span class="cert-thumb"><img src="assets/img/cert-himatel-thumb.webp" data-full="assets/img/cert-himatel.webp" alt="Sertifikat kepengurusan Sekretaris Jenderal HIMATEL POLBAN" width="720" height="509" loading="lazy"></span>
+                <span class="cert-meta"><span class="cert-type">Organisasi · 2026</span><span class="cert-title">Sekretaris Jenderal</span><span class="cert-issuer">HIMATEL POLBAN · Sertifikat Kepengurusan</span></span>
+              </button>
+            </li>
+            <li class="cert reveal" data-cat="sertifikasi" data-title="CCNA: Introduction to Networks" data-issuer="Cisco Networking Academy · JTE POLBAN" data-meta="Sertifikasi · 20 Des 2024">
+              <button class="cert-btn" type="button">
+                <span class="cert-thumb"><img src="assets/img/cert-ccna-itn-thumb.webp" data-full="assets/img/cert-ccna-itn.webp" alt="Sertifikat CCNA Introduction to Networks" width="720" height="488" loading="lazy"></span>
+                <span class="cert-meta"><span class="cert-type">Sertifikasi · 2024</span><span class="cert-title">CCNA: Introduction to Networks</span><span class="cert-issuer">Cisco Networking Academy · JTE POLBAN</span></span>
+              </button>
+            </li>
+            <li class="cert reveal" data-cat="sertifikasi" data-title="CCNA: Switching, Routing, and Wireless Essentials" data-issuer="Cisco Networking Academy · JTE POLBAN" data-meta="Sertifikasi · 14 Jul 2025">
+              <button class="cert-btn" type="button">
+                <span class="cert-thumb"><img src="assets/img/cert-ccna-srwe-thumb.webp" data-full="assets/img/cert-ccna-srwe.webp" alt="Sertifikat CCNA Switching, Routing, and Wireless Essentials" width="720" height="488" loading="lazy"></span>
+                <span class="cert-meta"><span class="cert-type">Sertifikasi · 2025</span><span class="cert-title">CCNA: Switching, Routing, and Wireless Essentials</span><span class="cert-issuer">Cisco Networking Academy · JTE POLBAN</span></span>
+              </button>
+            </li>
+            <li class="cert reveal" data-cat="sertifikasi" data-title="CCNA: Enterprise Networking, Security, and Automation" data-issuer="Cisco Networking Academy · JTE Politeknik Negeri Bandung" data-meta="Sertifikasi · 1 Jun 2026">
+              <button class="cert-btn" type="button">
+                <span class="cert-thumb"><img src="assets/img/cert-ccna-ensa-thumb.webp" data-full="assets/img/cert-ccna-ensa.webp" alt="Sertifikat CCNA Enterprise Networking, Security, and Automation" width="720" height="488" loading="lazy"></span>
+                <span class="cert-meta"><span class="cert-type">Sertifikasi · 2026</span><span class="cert-title">CCNA: Enterprise Networking, Security, and Automation</span><span class="cert-issuer">Cisco Networking Academy · JTE Politeknik Negeri Bandung</span></span>
+              </button>
+            </li>
+            <li class="cert reveal" data-cat="sertifikasi" data-title="Kaggle Learn: Python" data-issuer="Kaggle" data-meta="Sertifikasi · 11 Agu 2025">
+              <button class="cert-btn" type="button">
+                <span class="cert-thumb"><img src="assets/img/cert-kaggle-python-thumb.webp" data-full="assets/img/cert-kaggle-python.webp" alt="Sertifikat Kaggle kursus Python" width="720" height="444" loading="lazy"></span>
+                <span class="cert-meta"><span class="cert-type">Sertifikasi · 2025</span><span class="cert-title">Kaggle Learn: Python</span><span class="cert-issuer">Kaggle</span></span>
+              </button>
+            </li>
+            <li class="cert reveal" data-cat="sertifikasi" data-title="Kaggle Learn: Intro to Machine Learning" data-issuer="Kaggle" data-meta="Sertifikasi · 2025">
+              <button class="cert-btn" type="button">
+                <span class="cert-thumb"><img src="assets/img/cert-kaggle-ml-thumb.webp" data-full="assets/img/cert-kaggle-ml.webp" alt="Sertifikat Kaggle kursus Intro to Machine Learning" width="720" height="444" loading="lazy"></span>
+                <span class="cert-meta"><span class="cert-type">Sertifikasi · 2025</span><span class="cert-title">Kaggle Learn: Intro to Machine Learning</span><span class="cert-issuer">Kaggle</span></span>
+              </button>
+            </li>
+            <li class="cert reveal" data-cat="sertifikasi" data-title="Kaggle Learn: Machine Learning Explainability" data-issuer="Kaggle" data-meta="Sertifikasi · 2026">
+              <button class="cert-btn" type="button">
+                <span class="cert-thumb"><img src="assets/img/cert-kaggle-mlx-thumb.webp" data-full="assets/img/cert-kaggle-mlx.webp" alt="Sertifikat Kaggle kursus Machine Learning Explainability" width="720" height="444" loading="lazy"></span>
+                <span class="cert-meta"><span class="cert-type">Sertifikasi · 2026</span><span class="cert-title">Kaggle Learn: Machine Learning Explainability</span><span class="cert-issuer">Kaggle</span></span>
+              </button>
+            </li>
+          </ul>
+          <p class="note reveal">Akan terus diperbarui seiring sertifikasi dan kegiatan relevan yang saya ikuti.</p>
         </div>
       </div>
     </section>
 
-    <section id="certifications" class="section">
-      <div class="section-label reveal">05 / CREDENTIALS</div>
-      <div class="content">
-        <div class="section-heading reveal">
-          <p class="eyebrow">CERTIFICATIONS &amp; EDUCATION</p>
-          <h2>Proof of learning,<br><span>not just a list of tools.</span></h2>
-        </div>
-        <div class="credential-grid">
-          <article class="credential-card reveal">
-            <div class="credential-top"><span>EDUCATION</span><b>2023 &mdash; 2026</b></div>
-            <figure class="credential-photo">
-              <img src="assets/sidang.jpeg" alt="Sidang Tugas Akhir pendidikan D3 Teknik Telekomunikasi">
-            </figure>
-            <small>Focus: Telecommunication &middot; Networking &middot; RF &middot; IoT &middot; Embedded System</small>
-          </article>
-          <article class="credential-card reveal">
-            <div class="credential-top"><span>ORGANIZATION</span><b>2024 &mdash; 2025</b></div>
-            <figure class="credential-photo">
-              <img src="assets/BEM.jpg" alt="Sertifikat organisasi BEM KEMA POLBAN">
-            </figure>
-            <small>Leadership &middot; Administration &middot; Team Coordination &middot; Event Management</small>
-          </article>
-          <article class="credential-card reveal">
-            <div class="credential-top"><span>ORGANIZATION</span><b>2024 &mdash; 2025</b></div>
-            <figure class="credential-photo">
-              <img src="assets/Sekjen 2023.png" alt="Sertifikat organisasi HIMATEL POLBAN">
-            </figure>
-            <small>Leadership &middot; Administration &middot; Team Coordination &middot; Event Management</small>
-          </article>
-          <article class="credential-card reveal">
-            <div class="credential-top"><span>CERTIFICATION</span><b>2024</b></div>
-            <figure class="credential-photo">
-              <img src="assets/CCNA 2024.jpg" alt="Sertifikat profesional">
-            </figure>
-            <small>Jurusan Teknik Elektro POLBAN, 2024 CISCO Academic</small>
-          </article>
-          <article class="credential-card reveal">
-            <div class="credential-top"><span>CERTIFICATION</span><b>2025</b></div>
-            <figure class="credential-photo">
-              <img src="assets/CCNA 2025.jpg" alt="Sertifikat profesional">
-            </figure>
-            <small>Jurusan Teknik Elektro POLBAN, 2025 CISCO Academic</small>
-          </article>
-          <article class="credential-card reveal">
-            <div class="credential-top"><span>CERTIFICATION</span><b>2026</b></div>
-            <figure class="credential-photo">
-              <img src="assets/CCNA 2026.jpg" alt="Sertifikat profesional">
-            </figure>
-            <small>Jurusan Teknik Elektro POLBAN, 2026 CISCO Academic</small>
-          </article>
-          <article class="credential-card reveal">
-            <div class="credential-top"><span>CERTIFICATION</span><b>2025</b></div>
-            <figure class="credential-photo">
-              <img src="assets/Rafi Arzaki - Python.png" alt="Sertifikat Kaggle">
-            </figure>
-            <small>Learn Pyython by Kaggle, 2025.</small>
-          </article>
-          <article class="credential-card reveal">
-            <div class="credential-top"><span>CERTIFICATION</span><b>2025</b></div>
-            <figure class="credential-photo">
-              <img src="assets/Rafi Arzaki - Intro to Machine Learning.png" alt="Sertifikat Kaggle">
-            </figure>
-            <small>Learn Machine Learning by Kaggle, 2025.</small>
-          </article>
-          <article class="credential-card reveal">
-            <div class="credential-top"><span>CERTIFICATION</span><b>2026</b></div>
-            <figure class="credential-photo">
-              <img src="assets/Rafi Arzaki - Machine Learning Explainability.png" alt="Sertifikat Kaggle">
-            </figure>
-            <small>Learn Machine Learning by Kaggle, 2026.</small>
-          </article>
-        </div>
-        <div class="credential-note reveal">Note: Akan terus di update selagi mengikuti sertifikasi/kegiatan yang relevan.</div>
-      </div>
+    <!-- ============ QUOTE ============ -->
+    <section class="quote" aria-label="Kutipan">
+      <div class="quote-mark" aria-hidden="true" data-parallax="0.35">“</div>
+      <blockquote class="reveal">
+        <p>The best engineers don't just understand how systems work. They stay curious enough to ask how they could work better.</p>
+        <footer>Rafi Arzaki · Telecommunication Engineer</footer>
+      </blockquote>
     </section>
 
-    <section class="section quote-section">
-      <div class="quote-mark">&ldquo;</div>
-      <blockquote class="reveal">The best engineers don't just understand how systems work. They stay curious enough to ask <em>how they could work better.</em></blockquote>
-      <p class="reveal">&mdash; Rafi Arzaki &middot; Telecommunication Engineer</p>
-    </section>
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--inverse" id="contact" data-ascii-invert>
+      <div class="contact-ghost" aria-hidden="true" data-parallax-x="-0.25">Let's connect · Let's connect · Let's connect</div>
+      <div class="wrap section-grid">
+        <div class="rail"><span class="rail-label">Kontak</span></div>
+        <div class="section-body">
+          <h2 class="h2 h2--xl reveal">Have a signal?<br>Let's make it travel.</h2>
+          <p class="body-copy reveal">Terbuka untuk kesempatan kerja, internship, project, kolaborasi IoT dan telekomunikasi, serta diskusi teknologi.</p>
 
-    <section id="contact" class="section contact-section">
-      <div class="section-label reveal">06 / CONTACT</div>
-      <div class="content reveal">
-        <p class="eyebrow">LET'S CONNECT</p>
-        <h2>Have a signal?<br><span>Let's make it travel.</span></h2>
-        <p class="contact-copy">Terbuka untuk kesempatan kerja, internship, project, kolaborasi IoT/telekomunikasi, dan diskusi teknologi.</p>
-        <div class="contact-links">
-          <a href="mailto:rafiarzaki25@gmail.com"><small>EMAIL</small><strong>rafiarzaki25@gmail.com &nearr;</strong></a>
-          <a href="https://github.com/rafiarzz" target="_blank" rel="noopener"><small>GITHUB</small><strong>github.com/rafiarzz &nearr;</strong></a>
-          <a href="https://www.linkedin.com/in/rafi-arzaki/" target="_blank" rel="noopener"><small>LINKEDIN</small><strong>LinkedIn Profile &nearr;</strong></a>
-          <a href="https://rafiarzz.github.io/PortoRafi/" target="_blank" rel="noopener"><small>WEB</small><strong>Current Portfolio &nearr;</strong></a>
+          <div class="contact-links reveal">
+            <div class="contact-item contact-item--email">
+              <a href="mailto:rafiarzaki25@gmail.com"><small>Email</small><strong>rafiarzaki25@gmail.com</strong></a>
+              <button class="copy-btn" type="button" id="copy-email" data-copy="rafiarzaki25@gmail.com" aria-label="Salin alamat email">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span>Salin</span>
+              </button>
+            </div>
+            <a class="contact-item" href="https://www.linkedin.com/in/rafi-arzaki/" target="_blank" rel="noopener"><small>LinkedIn</small><strong>linkedin.com/in/rafi-arzaki</strong></a>
+            <a class="contact-item" href="https://github.com/rafiarzz" target="_blank" rel="noopener"><small>GitHub</small><strong>github.com/rafiarzz</strong></a>
+            <a class="contact-item" href="assets/CV-Rafi-Arzaki.pdf" download><small>Curriculum Vitae</small><strong>Unduh CV (PDF)</strong></a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <span>&copy; 2026 RAFI ARZAKI</span>
-    <span>D3 TELECOMMUNICATION ENGINEERING &middot; POLBAN</span>
-    <a href="#home">BACK TO TOP &uarr;</a>
+  <footer class="footer" data-ascii-invert>
+    <span>© 2026 Rafi Arzaki</span>
+    <span>D3 Teknik Telekomunikasi · POLBAN</span>
+    <a href="#home">Kembali ke atas ↑</a>
   </footer>
+
+  <!-- ============ KEMBALI KE ATAS ============ -->
+  <button class="to-top" id="to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg class="to-top-ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="ring-track" cx="26" cy="26" r="24"/><circle class="ring-bar" cx="26" cy="26" r="24"/></svg>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- ============ VIEWER DOKUMENTASI ============ -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-shell">
+      <button class="viewer-close" type="button" id="viewer-close" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <div class="viewer-main">
+        <div class="viewer-stage" id="viewer-stage" aria-live="polite"></div>
+        <div class="viewer-bar">
+          <button class="icon-btn" type="button" id="viewer-prev" aria-label="Dokumentasi sebelumnya">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <span class="viewer-count" id="viewer-count">1 / 1</span>
+          <button class="icon-btn" type="button" id="viewer-next" aria-label="Dokumentasi berikutnya">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <div class="viewer-thumbs" id="viewer-thumbs"></div>
+        </div>
+      </div>
+
+      <aside class="viewer-info">
+        <p class="kicker" id="viewer-kicker"></p>
+        <h3 id="viewer-title"></h3>
+        <p class="viewer-summary" id="viewer-summary"></p>
+        <ul class="points" id="viewer-points"></ul>
+        <div class="tags" id="viewer-tags"></div>
+        <div class="viewer-caption" id="viewer-caption"></div>
+      </aside>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ TEMPLATE DIAGRAM ============ -->
+  <template id="dg-yagi-arch">
+    <svg viewBox="0 0 800 360" role="img" aria-label="Diagram arsitektur sistem pengarah antena Yagi">
+      <text class="dg-lane" x="30" y="24">KONTROL</text>
+      <text class="dg-lane" x="30" y="146">SINYAL RF DAN MEKANIK</text>
+      <text class="dg-lane" x="30" y="268">PENGUKURAN</text>
+
+      <!-- Lajur kontrol -->
+      <g><rect class="dg-box" x="30" y="34" width="110" height="62" rx="10"/><text class="dg-title" x="85" y="62">Node-RED</text><text class="dg-sub" x="85" y="81">Orkestrasi</text></g>
+      <g><rect class="dg-box" x="190" y="34" width="110" height="62" rx="10"/><text class="dg-title" x="245" y="62">MQTT</text><text class="dg-sub" x="245" y="81">Pesan perangkat</text></g>
+      <g><rect class="dg-box" x="350" y="34" width="110" height="62" rx="10"/><text class="dg-title" x="405" y="62">ESP32</text><text class="dg-sub" x="405" y="81">Mikrokontroler</text></g>
+      <g><rect class="dg-box" x="510" y="34" width="110" height="62" rx="10"/><text class="dg-title" x="565" y="62">TB6600</text><text class="dg-sub" x="565" y="81">Driver motor</text></g>
+      <g><rect class="dg-box" x="670" y="34" width="110" height="62" rx="10"/><text class="dg-title" x="725" y="62">NEMA 23</text><text class="dg-sub" x="725" y="81">Motor stepper</text></g>
+      <path class="dg-line" d="M140 65H182"/><path class="dg-head" d="M190 65l-8-4.5v9z"/>
+      <path class="dg-line" d="M300 65H342"/><path class="dg-head" d="M350 65l-8-4.5v9z"/>
+      <path class="dg-line" d="M460 65H502"/><path class="dg-head" d="M510 65l-8-4.5v9z"/>
+      <path class="dg-line" d="M620 65H662"/><path class="dg-head" d="M670 65l-8-4.5v9z"/>
+
+      <!-- Mekanik dan RF -->
+      <path class="dg-line" d="M725 96V150"/><path class="dg-head" d="M725 158l-4.5-8h9z"/>
+      <text class="dg-note" x="715" y="132" text-anchor="end">memutar</text>
+
+      <g><rect class="dg-box" x="30" y="158" width="150" height="62" rx="10"/><text class="dg-title" x="105" y="186">Transmitter</text><text class="dg-sub" x="105" y="205">134 MHz</text></g>
+      <g><rect class="dg-box dg-box--accent" x="640" y="158" width="140" height="62" rx="10"/><text class="dg-title" x="710" y="186">Antena Yagi</text><text class="dg-sub" x="710" y="205">rotasi 360°</text></g>
+      <path class="dg-line dg-dash" d="M180 189H632"/><path class="dg-head" d="M640 189l-8-4.5v9z"/>
+      <text class="dg-note" x="410" y="181" text-anchor="middle">sinyal RF</text>
+
+      <!-- Pengukuran -->
+      <path class="dg-line" d="M710 220V274"/><path class="dg-head" d="M710 282l-4.5-8h9z"/>
+      <text class="dg-note" x="698" y="256" text-anchor="end">sinyal masuk</text>
+
+      <g><rect class="dg-box" x="640" y="282" width="140" height="62" rx="10"/><text class="dg-title" x="710" y="310">Receiver</text><text class="dg-sub" x="710" y="329">HackRF One · ML521B</text></g>
+      <g><rect class="dg-box" x="30" y="282" width="150" height="62" rx="10"/><text class="dg-title" x="105" y="310">Node-RED</text><text class="dg-sub" x="105" y="329">Pencatatan data</text></g>
+      <path class="dg-line" d="M640 313H188"/><path class="dg-head" d="M180 313l8-4.5v9z"/>
+      <text class="dg-note" x="410" y="304" text-anchor="middle">data level sinyal per sudut</text>
+    </svg>
+  </template>
+
+  <template id="dg-yagi-flow">
+    <svg viewBox="0 0 800 270" role="img" aria-label="Diagram alur pengukuran pola radiasi otomatis">
+      <g><rect class="dg-box" x="20" y="60" width="108" height="96" rx="10"/><circle class="dg-num" cx="38" cy="80" r="10"/><text class="dg-num-t" x="38" y="84">1</text><text class="dg-title" x="74" y="112">Atur titik</text><text class="dg-sub" x="74" y="130">sudut awal dan</text><text class="dg-sub" x="74" y="144">langkah ukur</text></g>
+      <g><rect class="dg-box" x="150" y="60" width="108" height="96" rx="10"/><circle class="dg-num" cx="168" cy="80" r="10"/><text class="dg-num-t" x="168" y="84">2</text><text class="dg-title" x="204" y="112">Kirim sudut</text><text class="dg-sub" x="204" y="130">Node-RED lewat</text><text class="dg-sub" x="204" y="144">MQTT</text></g>
+      <g><rect class="dg-box" x="280" y="60" width="108" height="96" rx="10"/><circle class="dg-num" cx="298" cy="80" r="10"/><text class="dg-num-t" x="298" y="84">3</text><text class="dg-title" x="334" y="112">Putar antena</text><text class="dg-sub" x="334" y="130">ESP32 + driver</text><text class="dg-sub" x="334" y="144">motor stepper</text></g>
+      <g><rect class="dg-box" x="410" y="60" width="108" height="96" rx="10"/><circle class="dg-num" cx="428" cy="80" r="10"/><text class="dg-num-t" x="428" y="84">4</text><text class="dg-title" x="464" y="112">Ukur sinyal</text><text class="dg-sub" x="464" y="130">receiver baca</text><text class="dg-sub" x="464" y="144">level sinyal</text></g>
+      <g><rect class="dg-box" x="540" y="60" width="108" height="96" rx="10"/><circle class="dg-num" cx="558" cy="80" r="10"/><text class="dg-num-t" x="558" y="84">5</text><text class="dg-title" x="594" y="112">Catat data</text><text class="dg-sub" x="594" y="130">simpan hasil</text><text class="dg-sub" x="594" y="144">per sudut</text></g>
+      <g><rect class="dg-box dg-box--accent" x="670" y="60" width="108" height="96" rx="10"/><circle class="dg-num dg-num--accent" cx="688" cy="80" r="10"/><text class="dg-num-t dg-num-t--accent" x="688" y="84">6</text><text class="dg-title" x="724" y="112">Pola radiasi</text><text class="dg-sub" x="724" y="130">rekap data</text><text class="dg-sub" x="724" y="144">0° sampai 360°</text></g>
+
+      <path class="dg-line" d="M130 108H142"/><path class="dg-head" d="M150 108l-8-4.5v9z"/>
+      <path class="dg-line" d="M260 108H272"/><path class="dg-head" d="M280 108l-8-4.5v9z"/>
+      <path class="dg-line" d="M390 108H402"/><path class="dg-head" d="M410 108l-8-4.5v9z"/>
+      <path class="dg-line" d="M520 108H532"/><path class="dg-head" d="M540 108l-8-4.5v9z"/>
+      <path class="dg-line" d="M650 108H662"/><path class="dg-head" d="M670 108l-8-4.5v9z"/>
+
+      <path class="dg-line dg-dash" d="M594 158V198H204V166"/><path class="dg-head" d="M204 158l-4.5 8h9z"/>
+      <text class="dg-note" x="399" y="220" text-anchor="middle">ulangi untuk setiap sudut sampai 360°</text>
+    </svg>
+  </template>
+
+  <template id="dg-iot">
+    <svg viewBox="0 0 800 240" role="img" aria-label="Diagram alur data IoT dari sensor ke dashboard">
+      <g><rect class="dg-box" x="20" y="50" width="128" height="70" rx="10"/><text class="dg-title" x="84" y="82">Sensor</text><text class="dg-sub" x="84" y="102">pembacaan data</text></g>
+      <g><rect class="dg-box" x="178" y="50" width="128" height="70" rx="10"/><text class="dg-title" x="242" y="82">ESP32</text><text class="dg-sub" x="242" y="102">publish data</text></g>
+      <g><rect class="dg-box dg-box--accent" x="336" y="50" width="128" height="70" rx="10"/><text class="dg-title" x="400" y="82">MQTT Broker</text><text class="dg-sub" x="400" y="102">Mosquitto</text></g>
+      <g><rect class="dg-box" x="494" y="50" width="128" height="70" rx="10"/><text class="dg-title" x="558" y="82">Node-RED</text><text class="dg-sub" x="558" y="102">olah data dan flow</text></g>
+      <g><rect class="dg-box" x="652" y="50" width="128" height="70" rx="10"/><text class="dg-title" x="716" y="82">Dashboard</text><text class="dg-sub" x="716" y="102">monitoring realtime</text></g>
+
+      <path class="dg-line" d="M148 85H170"/><path class="dg-head" d="M178 85l-8-4.5v9z"/>
+      <path class="dg-line" d="M306 85H328"/><path class="dg-head" d="M336 85l-8-4.5v9z"/>
+      <path class="dg-line" d="M464 85H486"/><path class="dg-head" d="M494 85l-8-4.5v9z"/>
+      <path class="dg-line" d="M622 85H644"/><path class="dg-head" d="M652 85l-8-4.5v9z"/>
+
+      <path class="dg-line dg-dash" d="M558 120V176H242V128"/><path class="dg-head" d="M242 120l-4.5 8h9z"/>
+      <text class="dg-note" x="400" y="198" text-anchor="middle">perintah ke aktuator</text>
+    </svg>
+  </template>
+
+  <script src="projects.js"></script>
+  <script src="music.js"></script>
   <script src="script.js"></script>
+  <script src="ascii-bg.js"></script>
 </body>
 </html>
